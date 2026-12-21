@@ -52,16 +52,14 @@ services:
         - REDIS_URI=redis://redis:6379
         - NEXTAUTH_URL=http://13.50.235.247
         - NEXT_PUBLIC_API_URL=http://13.50.235.247/api
-        - NEXTAUTH_SECRET=HmaFjYZ2jbUK7Ef+wZrBiJei4ZNGBAJ5IdiOGAyQegw=
-        - JWT_SECRET=e5e425764a34a2117ec2028bd53d6f1388e7b90aeae9fa7735f2469ea3a6cc8c
         - NODE_ENV=production
     environment:
-      - MONGODB_URI=mongodb://mongodb:27017/easyshop
-      - REDIS_URI=redis://redis:6379
-      - NEXTAUTH_URL=http://13.50.235.247
-      - NEXT_PUBLIC_API_URL=http://13.50.235.247/api
-      - NEXTAUTH_SECRET=HmaFjYZ2jbUK7Ef+wZrBiJei4ZNGBAJ5IdiOGAyQegw=
-      - JWT_SECRET=e5e425764a34a2117ec2028bd53d6f1388e7b90aeae9fa7735f2469ea3a6cc8c
+      - MONGODB_URI=$(MONGODB_URI)
+      - REDIS_URI=redis:$(REDIS_URI)
+      - NEXTAUTH_URL=$(NEXTAUTH_URL)
+      - NEXT_PUBLIC_API_URL=$(NEXT_PUBLIC_API_URL)
+      - NEXTAUTH_SECRET=$(NEXTAUTH_SECRET)
+      - JWT_SECRET=$(JWT_SECRET)
       - NODE_ENV=production
     env_file:
       - .env.local
